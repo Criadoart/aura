@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#060a1c">
+    <title>Farmeando Aura</title>
+    <link rel="stylesheet" href="style.css?v=6">
+  </head>
+  <body>
+    <div class="fondo">
+      <span class="mancha m1"></span>
+      <span class="mancha m2"></span>
+      <span class="mancha m3"></span>
+    </div>
+
+    <div id="flash"></div>
+
+    <main>
+      <!-- 0. Portada -->
+      <section id="portada">
+        <div class="efectos">
+          <div class="ondas"><span></span><span></span><span></span></div>
+          <div id="particulas"></div>
+        </div>
+
+        <h1 class="titulo">
+          <span class="palabra">Farmeando</span>
+          <span class="palabra">Aura</span>
+        </h1>
+        <p class="significado">
+          <b>Farmear aura:</b> repetición de fórmulas artísticas que funcionan en la vitrina.
+        </p>
+        <p class="nota">(el artista adapta su identidad artística a otros)</p>
+        <button id="botonComenzar" class="grande">Comenzar</button>
+        <p class="creditos">
+          Dispositivo artístico realizado con apoyo de IA Claude · Versión Sonnet 5.5 · 2026
+        </p>
+      </section>
+
+      <!-- 1. Inicio -->
+      <section id="inicio" class="tarjeta oculto">
+        <div class="aura"><span>0%</span></div>
+        <h1>Tu aura actual es 0%</h1>
+        <p>Dale al botón Iniciar para recuperarla.</p>
+        <p class="aviso">Solo puedes hacerlo una vez.</p>
+        <button id="botonIniciar">Iniciar</button>
+        <p class="suerte">¡Suerte!</p>
+      </section>
+
+      <!-- 2. Cámara -->
+      <section id="pantallaCamara" class="tarjeta oculto">
+        <div class="arriba">
+          <div class="barraTexto">
+            <span>AURA</span>
+            <span id="porcentaje">0%</span>
+          </div>
+          <div class="barra"><div id="relleno"></div></div>
+          <p id="paso">Foto 1 de 5</p>
+        </div>
+
+        <div id="escenario">
+          <video id="camara" autoplay playsinline muted></video>
+          <canvas id="marco"></canvas>
+          <div id="vista" class="oculto"><img id="fotoVista" alt="Tu foto"></div>
+        </div>
+
+        <div class="abajo">
+          <p id="mensaje"></p>
+
+          <div id="controles" class="fila">
+            <button id="botonCambiar" class="secundario">🔄 Cambiar cámara</button>
+            <button id="boton">📸 Tomar foto</button>
+          </div>
+
+          <div id="revision" class="fila oculto">
+            <button id="botonRepetir" class="secundario">↩ Repetir</button>
+            <button id="botonContinuar">Continuar</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- 3. Ventana emergente final -->
+    <section id="final" class="oculto">
+      <div class="popup">
+        <div class="aura dorada"><span>?</span></div>
+        <h1>¡Felicidades, terminaste!</h1>
+
+        <ol class="pasos">
+          <li>Gira con delicadeza el círculo dorado.</li>
+          <li>Elige un domo al azar y levántalo.</li>
+          <li>Levanta el objeto y mira el número que tiene debajo.</li>
+          <li>Ese número es tu aura final.</li>
+        </ol>
+
+        <p class="aviso">Si no es 100%, el ciclo inicia de nuevo.</p>
+        <button id="botonEntendido" class="grande">Entendido</button>
+      </div>
+    </section>
+
+    <script src="app.js?v=6"></script>
+  </body>
+</html>

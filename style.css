@@ -1,0 +1,516 @@
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "Segoe UI Variable", "Segoe UI", system-ui, sans-serif;
+  color: white;
+  text-align: center;
+  background: #060a1c;
+  overflow-x: hidden;
+  touch-action: manipulation;
+  -webkit-text-size-adjust: 100%;
+}
+
+/* ---------- Fondo aurora ---------- */
+.fondo {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 0%, #0d1b4a, #060a1c 70%);
+}
+
+.mancha {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.7;
+}
+
+.m1 { width: 60vmax; height: 60vmax; background: #1887FF; top: -20vmax; left: -15vmax; animation: flotar1 14s ease-in-out infinite alternate; }
+.m2 { width: 50vmax; height: 50vmax; background: #7b2cff; bottom: -20vmax; right: -15vmax; animation: flotar2 18s ease-in-out infinite alternate; }
+.m3 { width: 40vmax; height: 40vmax; background: #00e5c3; top: 40%; left: 30%; opacity: 0.35; animation: flotar3 16s ease-in-out infinite alternate; }
+
+@keyframes flotar1 { to { transform: translate(25vmax, 20vmax) scale(1.2); } }
+@keyframes flotar2 { to { transform: translate(-25vmax, -15vmax) scale(1.15); } }
+@keyframes flotar3 { to { transform: translate(-20vmax, 15vmax) scale(0.8); } }
+
+/* ---------- Textos base ---------- */
+main { padding: 16px; }
+
+h1 { font-size: 28px; margin: 0 0 10px; }
+p  { opacity: 0.92; margin: 0 0 16px; line-height: 1.45; }
+
+.aviso {
+  font-weight: 700;
+  color: #ffe08a;
+  opacity: 1;
+}
+
+.suerte {
+  margin: 22px 0 0;
+  font-size: 26px;
+  font-weight: 800;
+  color: #ffe08a;
+  text-shadow: 0 0 14px rgba(255, 200, 61, 0.8);
+  opacity: 1;
+}
+
+/* ---------- Portada ---------- */
+#portada {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: calc(24px + env(safe-area-inset-top)) 20px calc(80px + env(safe-area-inset-bottom));
+  overflow-y: auto;
+}
+
+.titulo {
+  position: relative;
+  z-index: 1;
+  margin: 0 0 24px;
+  font-size: clamp(44px, 14vw, 90px);
+  font-weight: 900;
+  line-height: 1.05;
+  color: #fff;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.palabra {
+  display: block;
+  text-shadow: 0 0 10px #fff, 0 0 30px #1887FF, 0 0 60px #00d4ff;
+  animation:
+    entrar 1.8s ease-out backwards,
+    brillo 2.8s ease-in-out 1.8s infinite alternate,
+    flotarTexto 4s ease-in-out 1.8s infinite;
+}
+
+.palabra:nth-child(2) {
+  font-size: 1.25em;
+  animation-delay: 0.5s, 2.3s, 2.3s;
+}
+
+@keyframes entrar {
+  from { opacity: 0; filter: blur(22px); letter-spacing: 24px; }
+  to   { opacity: 1; filter: blur(0);    letter-spacing: 2px; }
+}
+
+@keyframes brillo {
+  from { text-shadow: 0 0 6px #fff, 0 0 18px #1887FF, 0 0 36px #1887FF; }
+  to   { text-shadow: 0 0 14px #fff, 0 0 40px #00d4ff, 0 0 90px #00d4ff; }
+}
+
+@keyframes flotarTexto {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-8px); }
+}
+
+.significado {
+  position: relative;
+  z-index: 1;
+  max-width: 380px;
+  margin: 0 auto 6px;
+  font-size: 17px;
+  animation: aparecerSuave 1.2s ease-out 1.6s backwards;
+}
+
+.nota {
+  position: relative;
+  z-index: 1;
+  max-width: 380px;
+  margin: 0 auto 28px;
+  font-size: 15px;
+  font-style: italic;
+  opacity: 0.8;
+  animation: aparecerSuave 1.2s ease-out 1.8s backwards;
+}
+
+#botonComenzar {
+  position: relative;
+  z-index: 1;
+  animation: aparecerSuave 1.2s ease-out 2s backwards;
+}
+
+@keyframes aparecerSuave {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.creditos {
+  position: absolute;
+  bottom: calc(14px + env(safe-area-inset-bottom));
+  left: 0;
+  right: 0;
+  margin: 0;
+  padding: 0 16px;
+  font-size: 12px;
+  opacity: 0.7;
+  letter-spacing: 0.5px;
+}
+
+/* Efectos de la portada: ondas y partículas */
+.efectos {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.ondas span {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 220px;
+  height: 220px;
+  margin: -110px 0 0 -110px;
+  border-radius: 50%;
+  border: 2px solid rgba(0, 212, 255, 0.7);
+  box-shadow: 0 0 30px rgba(24, 135, 255, 0.8), inset 0 0 30px rgba(24, 135, 255, 0.5);
+  opacity: 0;
+  animation: onda 5s ease-out infinite;
+}
+
+.ondas span:nth-child(2) { animation-delay: 1.6s; }
+.ondas span:nth-child(3) { animation-delay: 3.2s; }
+
+@keyframes onda {
+  from { transform: scale(0.3); opacity: 0.9; }
+  to   { transform: scale(5);   opacity: 0; }
+}
+
+#particulas span {
+  position: absolute;
+  bottom: -12px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 12px #00d4ff, 0 0 24px #1887FF;
+  opacity: 0;
+  animation: subir linear infinite;
+}
+
+@keyframes subir {
+  0%   { transform: translateY(0);      opacity: 0; }
+  10%  { opacity: 1; }
+  90%  { opacity: 0.8; }
+  100% { transform: translateY(-110vh); opacity: 0; }
+}
+
+/* ---------- Destello suave al tomar foto ---------- */
+#flash {
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.35), rgba(24, 135, 255, 0.25) 60%, rgba(24, 135, 255, 0.1));
+  opacity: 0;
+  pointer-events: none;
+  z-index: 40;
+}
+
+#flash.activo { animation: destello 1s ease-out; }
+
+@keyframes destello {
+  0%   { opacity: 0; }
+  20%  { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+/* ---------- Tarjeta de cristal ---------- */
+.tarjeta {
+  width: min(94vw, 460px);
+  padding: 28px 20px;
+  border-radius: 28px;
+  background: rgba(255, 255, 255, 0.09);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow: 0 20px 60px rgba(24, 135, 255, 0.35);
+}
+
+/* ---------- Círculo de aura ---------- */
+.aura {
+  --brillo: #1887FF;
+  width: 140px;
+  height: 140px;
+  margin: 0 auto 20px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 40px;
+  font-weight: 700;
+  border: 4px solid var(--brillo);
+  animation: latir 2.5s ease-in-out infinite;
+}
+
+.aura.dorada {
+  --brillo: #ffc83d;
+  color: #ffe08a;
+  font-size: 64px;
+  background: radial-gradient(circle, rgba(255, 200, 61, 0.35), transparent 70%);
+}
+
+@keyframes latir {
+  0%, 100% { transform: scale(1);    box-shadow: 0 0 20px var(--brillo), inset 0 0 25px var(--brillo); }
+  50%      { transform: scale(1.08); box-shadow: 0 0 55px var(--brillo), inset 0 0 40px var(--brillo); }
+}
+
+/* ---------- Botones ---------- */
+button {
+  background: linear-gradient(135deg, #1887FF, #00d4ff);
+  color: white;
+  border: none;
+  border-radius: 999px;
+  padding: 14px 28px;
+  min-height: 48px;
+  font-size: 17px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  box-shadow: 0 8px 25px rgba(24, 135, 255, 0.55);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+@media (hover: hover) {
+  button:hover { transform: scale(1.06); box-shadow: 0 12px 35px rgba(24, 135, 255, 0.9); }
+}
+
+button:active { transform: scale(0.95); }
+
+button.secundario {
+  background: rgba(255, 255, 255, 0.15);
+  box-shadow: none;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+button.grande {
+  width: 100%;
+  padding: 18px;
+  font-size: 22px;
+  background: linear-gradient(135deg, #ffc83d, #ff9f1c);
+  color: #3a2600;
+  box-shadow: 0 8px 30px rgba(255, 200, 61, 0.7);
+}
+
+#portada button.grande {
+  max-width: 320px;
+  background: linear-gradient(135deg, #1887FF, #00d4ff);
+  color: #fff;
+  box-shadow: 0 8px 30px rgba(24, 135, 255, 0.8);
+}
+
+.fila {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+/* ---------- Barra AURA ---------- */
+.barraTexto {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-weight: 800;
+  letter-spacing: 3px;
+  font-size: 22px;
+  margin-bottom: 8px;
+}
+
+#porcentaje {
+  font-size: 34px;
+  letter-spacing: 0;
+  transition: color 0.6s;
+}
+
+.barra {
+  height: 30px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.18);
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  overflow: hidden;
+  margin-bottom: 12px;
+}
+
+#relleno {
+  height: 100%;
+  width: 0%;
+  border-radius: 999px;
+  background: #ff4d4d;
+  transition: width 0.9s ease, background 0.9s ease, box-shadow 0.9s ease;
+}
+
+#paso { margin-bottom: 12px; font-size: 15px; }
+
+/* ---------- Escenario de la cámara ---------- */
+#escenario {
+  --proporcion: 0.5625;
+  position: relative;
+  margin: 0 auto 14px;
+  width: min(100%, calc(60vh * var(--proporcion)));
+  aspect-ratio: var(--proporcion);
+  border-radius: 20px;
+  overflow: hidden;
+  background: #1887FF;
+}
+
+#camara, #marco, #vista {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+#camara { object-fit: cover; }
+#camara.espejo { transform: scaleX(-1); }
+
+#vista {
+  background: #1887FF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#vista img { max-width: 100%; max-height: 100%; }
+
+#mensaje { min-height: 20px; margin-bottom: 12px; font-size: 14px; }
+
+/* ---------- Ventana emergente final ---------- */
+#final {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: calc(16px + env(safe-area-inset-top)) 16px calc(16px + env(safe-area-inset-bottom));
+  background: rgba(3, 6, 20, 0.8);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  overflow-y: auto;
+}
+
+.popup {
+  width: min(94vw, 440px);
+  margin: auto;
+  padding: 30px 22px;
+  border-radius: 28px;
+  background: rgba(20, 30, 70, 0.9);
+  border: 2px solid #ffc83d;
+  box-shadow: 0 0 60px rgba(255, 200, 61, 0.5);
+  animation: aparecer 0.6s ease;
+}
+
+.popup .aviso { margin-bottom: 22px; }
+
+@keyframes aparecer {
+  from { transform: scale(0.7); opacity: 0; }
+  to   { transform: scale(1);   opacity: 1; }
+}
+
+.pasos {
+  list-style: none;
+  counter-reset: paso;
+  margin: 0 0 18px;
+  padding: 0;
+  text-align: left;
+}
+
+.pasos li {
+  counter-increment: paso;
+  padding: 12px 4px 12px 44px;
+  position: relative;
+  font-size: 17px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.pasos li::before {
+  content: counter(paso);
+  position: absolute;
+  left: 4px;
+  top: 10px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #ffc83d;
+  color: #3a2600;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.oculto { display: none !important; }
+
+/* ========== CELULAR: cámara a pantalla completa, vertical ========== */
+@media (max-width: 700px) {
+  main { padding: 0; }
+
+  #inicio { margin: 16px; }
+
+  #pantallaCamara {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    padding: 0;
+    border-radius: 0;
+    border: none;
+    background: #1887FF;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    box-shadow: none;
+    z-index: 5;
+  }
+
+  #escenario {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    border-radius: 0;
+    aspect-ratio: auto;
+    z-index: 1;
+  }
+
+  .arriba {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 2;
+    padding: calc(12px + env(safe-area-inset-top)) 16px 28px;
+    background: linear-gradient(rgba(3, 6, 20, 0.85), rgba(3, 6, 20, 0));
+  }
+
+  .arriba .barraTexto { font-size: 18px; margin-bottom: 4px; }
+  .arriba #porcentaje { font-size: 28px; }
+  .arriba .barra { height: 24px; margin-bottom: 6px; }
+  .arriba #paso { margin: 0; font-size: 14px; font-weight: 600; }
+
+  .abajo {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 2;
+    padding: 36px 16px calc(16px + env(safe-area-inset-bottom));
+    background: linear-gradient(rgba(3, 6, 20, 0), rgba(3, 6, 20, 0.85));
+  }
+
+  .abajo #mensaje { margin-bottom: 8px; font-weight: 600; }
+
+  .abajo button { flex: 1 1 0; padding: 14px 12px; font-size: 16px; }
+}
